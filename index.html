@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssra Abouelmawahib</title>
+<meta name="description" content="M2 Data Science (research track), Nantes Universite. Sequence models, protein language models, and honest evaluation.">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1a1a18; --muted:#6b6862; --rule:#e3e0d8;
+  --accent:#b8860b; --card:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14140f; --fg:#e8e6e0; --muted:#9a968c; --rule:#2c2b25;
+         --accent:#e3a81c; --card:#1a1a14; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 24px;
+}
+.wrap{max-width:660px;margin:0 auto;padding:72px 0 96px}
+h1{
+  font-family:Georgia,"Times New Roman",serif; font-weight:normal;
+  font-size:38px; line-height:1.15; margin:0 0 6px; letter-spacing:-0.01em;
+}
+.role{color:var(--muted);margin:0 0 20px;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 44px;font-size:15px}
+.links a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.links a:hover{border-bottom-color:var(--accent)}
+.avail{
+  border-left:3px solid var(--accent); padding:2px 0 2px 16px;
+  margin:0 0 44px; color:var(--fg); font-size:16px;
+}
+h2{
+  font-family:Georgia,"Times New Roman",serif; font-weight:normal;
+  font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); margin:52px 0 20px;
+  padding-bottom:9px; border-bottom:1px solid var(--rule);
+}
+p{margin:0 0 16px}
+a{color:inherit}
+.proj{margin:0 0 34px}
+.proj h3{
+  font-family:Georgia,"Times New Roman",serif; font-weight:normal;
+  font-size:21px; margin:0 0 4px; line-height:1.3;
+}
+.proj h3 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--accent)}
+.proj h3 a:hover{color:var(--accent)}
+.status{font-size:13px;color:var(--muted);font-style:italic}
+.proj p{margin:8px 0 10px}
+.find{
+  background:var(--card); border:1px solid var(--rule); border-radius:6px;
+  padding:12px 15px; font-size:15px; margin:10px 0 12px;
+}
+.tags{font-size:13px;color:var(--muted);letter-spacing:0.02em}
+ul{margin:0 0 16px;padding-left:20px}
+li{margin-bottom:7px}
+.bg li{margin-bottom:9px}
+footer{
+  margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);
+  font-size:15px;color:var(--muted)
+}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:520px){
+  .wrap{padding:48px 0 64px}
+  h1{font-size:31px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Youssra Abouelmawahib</h1>
+<p class="role">M2 Data Science, research track &middot; Nantes Universit&eacute; &ndash; Polytech Nantes</p>
+
+<div class="links">
+  <a href="https://github.com/youssra-abouelmawahib">GitHub</a>
+  <a href="https://www.linkedin.com/in/youssra-abouelmawahib-026b04404/">LinkedIn</a>
+  <a href="mailto:youssra.abouelmawahib.19999@gmail.com">Email</a>
+</div>
+
+<p>I work on sequence models &mdash; transformers trained to predict what comes next, or what was hidden. Most of my projects have been about user behaviour. I am now moving that toolkit toward biological sequences, where the hidden token is an amino acid and the question is what a protein does.</p>
+
+<p>What I care about is not running a model but testing it honestly: choosing the right baseline, finding where the evaluation flatters the result, and understanding where the model fails.</p>
+
+<div class="avail">Looking for a six-month research internship from February 2027 &mdash; machine learning for biology, drug discovery, or AI for science.</div>
+
+<h2>Projects</h2>
+
+<div class="proj">
+  <h3><a href="https://github.com/youssra-abouelmawahib/esm2-thermostability">Protein thermostability from ESM-2 embeddings</a></h3>
+  <p>Predicting a protein's melting temperature from its sequence using a frozen protein language model, and measuring how much of the apparent accuracy comes from testing on relatives of the training proteins.</p>
+  <div class="find">Same data, same model, two splits. Random: Spearman <strong>0.412</strong>. Holding out whole homology clusters: <strong>0.360</strong>. The gap was smaller than I expected, and the cluster-size distribution explains why &mdash; which turns it into a testable prediction for the full dataset.</div>
+  <p class="tags">PyTorch &middot; ESM-2 &middot; protein language models &middot; evaluation design</p>
+</div>
+
+<div class="proj">
+  <h3>Transformer-based sequential recommendation <span class="status">&mdash; in progress</span></h3>
+  <p>Implementing SASRec and BERT4Rec in PyTorch for next-item prediction on MovieLens-1M, against GRU4Rec and popularity baselines, measured with HR@10 and NDCG@10.</p>
+  <p>BERT4Rec is trained by masking items in a sequence and predicting them &mdash; the same objective protein language models use on amino acids. This project is where that intuition came from.</p>
+  <p class="tags">PyTorch &middot; transformers &middot; masked modelling &middot; recommender systems</p>
+</div>
+
+<div class="proj">
+  <h3>Two-tower hybrid recommender for cold-start items <span class="status">&mdash; in progress</span></h3>
+  <p>Two-tower retrieval combining collaborative signals with transformer item embeddings, followed by a cross-encoder re-ranking stage, evaluated against matrix factorisation on items the model has never seen.</p>
+  <p class="tags">PyTorch &middot; Sentence-Transformers &middot; FAISS &middot; retrieval</p>
+</div>
+
+<div class="proj">
+  <h3>VISAtlas &mdash; research paper reproduction</h3>
+  <p>Reproduced VISAtlas, a system that uses neural image embeddings to search large visualisation collections. I ran and debugged the authors' implementation, tested it on new inputs, and assessed how far the experiments actually supported the paper's conclusions.</p>
+  <p class="tags">Python &middot; CNN embeddings &middot; representation learning</p>
+</div>
+
+<h2>Background</h2>
+<ul class="bg">
+  <li><strong>M2 Data Science, research track</strong> &mdash; Nantes Universit&eacute; / Polytech Nantes</li>
+  <li><strong>Engineering degree, Information Systems &amp; Big Data</strong> &mdash; ENSA Berrechid</li>
+  <li><strong>MicroMasters in Statistics and Data Science</strong> &mdash; MITx</li>
+  <li><strong>ML engineering internship</strong> &mdash; UM6P College of Computing: benchmarked serving frameworks for large language models and recommended TorchServe to the research team</li>
+  <li><strong>Eighteen months as a Data Analyst</strong> &mdash; Canmar Produce: regression models on supply-chain and sales data, working with operational and commercial teams</li>
+  <li><strong>Climate Change AI Summer School</strong>, 2024</li>
+</ul>
+
+<h2>Toolkit</h2>
+<p>Python, PyTorch, Hugging Face, scikit-learn, NumPy, pandas, Spark, SQL, Git, Linux.</p>
+<p><strong>Currently learning:</strong> protein language models, structure prediction and co-folding, generative models for design &mdash; diffusion, normalizing flows, flow matching &mdash; and graph neural networks.</p>
+<p><strong>Languages:</strong> French and Arabic (native), English (C2).</p>
+
+<footer>
+  <a href="mailto:youssra.abouelmawahib.19999@gmail.com">youssra.abouelmawahib.19999@gmail.com</a><br>
+  Nantes, France
+</footer>
+
+</div>
+</body>
+</html>
